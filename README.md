@@ -1,0 +1,99 @@
+<p align="center"><img src="docs/img/05-fig1.png" width="720" alt="Carrier waveform from the FM modulation notebook"></p>
+<h1 align="center">SDR and Digital Modulation Experiments with GNU Radio</h1>
+<p align="center"><b>GNU Radio flowgraphs and Python notebooks for analog and digital modulation, from audio loopback to an RTL-SDR broadcast FM receiver.</b><br>
+<img src="https://img.shields.io/badge/GNU%20Radio-Companion-1f6feb"> <img src="https://img.shields.io/badge/RTL--SDR-receiver-orange"> <img src="https://img.shields.io/badge/Python-NumPy%20%7C%20SciPy-3776ab"> <img src="https://img.shields.io/badge/License-MIT-green"></p>
+<p align="center"><a href="#english">English</a> · <a href="#español">Español</a></p>
+
+## English
+
+### Overview
+A collection of seven self-contained experiments in software-defined radio and digital communications. Four are GNU Radio Companion flowgraphs (audio processing, an AM DSB-FC transmitter/receiver pair, a narrow-band FM transmitter/receiver pair, and a wide-band FM broadcast receiver on an RTL-SDR dongle). Three are Python notebooks that synthesise and analyse FM, memoryless (PAM/PSK/QAM) and memory (CPFSK/CPM/MSK) modulation and plot their time-domain waveforms and spectra.
+
+### Highlights
+- AM DSB-FC and narrow-band FM transmitter and receiver flowgraphs, each split into separate `tx` and `rx` graphs.
+- Broadcast FM receiver built around a Soapy RTL-SDR source and the `analog_wfm_rcv` block, 2.048 MS/s input, audio out at 48 kHz.
+- FM notebook: modulation, spectrum, bandwidth, demodulation, and analytical versus numerical power computation.
+- Memoryless digital modulation notebook: baseband and passband PAM, PSK, QAM, with spectra estimated by FFT and by Welch's method; it documents the phase discontinuities of memoryless schemes.
+- Memory modulation notebook: CPFSK, CPM and MSK, including a Welch PSD of the MSK signal.
+
+### Experiments
+| Folder | Content | What it demonstrates |
+|---|---|---|
+| `01-audio-playback/` | `audio-playback.grc`, `audio-mic-bandpass.grc` | WAV playback with gain control and spectrum view; microphone input through a band-pass filter and tone mixing |
+| `02-am-dsb-fc-transceiver/` | `am_dsb_fc_tx.grc`, `am_dsb_fc_rx.grc` | Double-sideband full-carrier AM transmitter and receiver |
+| `03-nb-fm-transceiver/` | `nbfm_tx.grc`, `nbfm_rx.grc` | Narrow-band FM transmitter and receiver |
+| `04-wb-fm-receiver-rtl-sdr/` | `wbfm_rx_rtlsdr.grc` | Broadcast WBFM receiver using an RTL-SDR (Soapy source) |
+| `05-fm-modulation-demodulation/` | notebook | FM generation, spectrum, bandwidth, demodulation, power |
+| `06-memoryless-digital-modulation/` | notebook | PAM, PSK, QAM modulators and spectra |
+| `07-memory-digital-modulation/` | notebook | CPFSK, CPM, MSK modulators and spectra |
+
+### System architecture
+```mermaid
+flowchart LR
+  A[Audio / WAV / mic] --> B[Modulator: AM DSB-FC or NBFM]
+  B --> C[Channel model or SDR]
+  C --> D[Demodulator]
+  D --> E[Audio sink + spectrum / time sinks]
+  R[RTL-SDR dongle] --> W[WBFM receiver] --> E
+```
+
+### Hardware
+| Component | Role |
+|---|---|
+| RTL-SDR dongle (Soapy RTL-SDR source in the flowgraph) | Receiver for experiment 04 |
+| PC audio input/output | Sound source and sink for experiments 01-04 |
+
+The exact dongle model is not recorded in the files.
+
+### Repository layout
+```
+01-audio-playback/                audio playback and mic filtering flowgraphs
+02-am-dsb-fc-transceiver/         AM tx / rx flowgraphs
+03-nb-fm-transceiver/             NBFM tx / rx flowgraphs
+04-wb-fm-receiver-rtl-sdr/        broadcast FM receiver flowgraph
+05-fm-modulation-demodulation/    notebook
+06-memoryless-digital-modulation/ notebook
+07-memory-digital-modulation/     notebook
+docs/img/                         figures exported from notebook outputs
+```
+
+### Getting started
+- Flowgraphs: install GNU Radio 3.10 or later, open a `.grc` file in GNU Radio Companion and press Run. Experiment 04 additionally needs gr-soapy with the SoapySDR RTL-SDR module and a connected dongle. The WAV file referenced by `audio-playback.grc` is not included; point the WAV File Source block to any WAV of your own.
+- Notebooks: `pip install numpy scipy matplotlib jupyter`, then `jupyter notebook`. Notebook text is mostly in Spanish.
+
+### Results
+| Figure | Caption |
+|---|---|
+| <img src="docs/img/05-fig15.png" width="360"> | Frequency-modulated signal spectrum (FM notebook) |
+| <img src="docs/img/06-fig10.png" width="360"> | PSK waveform showing the phase discontinuity between symbols |
+| <img src="docs/img/07-fig7.png" width="360"> | Welch PSD of an MSK signal, f<sub>c</sub> = 25 Hz |
+
+Plot labels are in Spanish.
+
+### Team & credits
+Developed by Elías David Álvarez Martínez at Universidad Católica "Nuestra Señora de la Asunción" (Paraguay), 2025.
+
+### License
+MIT, see `LICENSE`. Figures are shared for reference.
+
+## Español
+
+### Descripción
+Siete experimentos independientes de radio definida por software y comunicaciones digitales. Cuatro son flujogramas de GNU Radio Companion (audio, transmisor/receptor AM DSB-FC, transmisor/receptor FM de banda angosta y receptor FM de banda ancha con un RTL-SDR). Tres son notebooks de Python que sintetizan y analizan modulación FM, modulación digital sin memoria (PAM/PSK/QAM) y con memoria (CPFSK/CPM/MSK), con sus formas de onda y espectros.
+
+### Puntos destacados
+- Transmisor y receptor AM DSB-FC y FM de banda angosta en flujogramas `tx` y `rx` separados.
+- Receptor de FM comercial con fuente Soapy RTL-SDR y bloque `analog_wfm_rcv`, entrada de 2,048 MS/s y audio a 48 kHz.
+- Notebook FM: modulación, espectro, ancho de banda, demodulación y potencia analítica vs. numérica.
+- Modulación sin memoria: PAM, PSK y QAM, con espectros por FFT y por Welch; se documenta la discontinuidad de fase.
+- Modulación con memoria: CPFSK, CPM y MSK, con PSD de Welch de la señal MSK.
+
+### Uso
+- Flujogramas: instalar GNU Radio 3.10 o superior, abrir el `.grc` en GNU Radio Companion y ejecutar. El experimento 04 requiere gr-soapy con el módulo RTL-SDR y el dongle conectado. El WAV de `audio-playback.grc` no se incluye.
+- Notebooks: `pip install numpy scipy matplotlib jupyter` y luego `jupyter notebook`. Los textos están mayormente en español.
+
+### Créditos
+Desarrollado por Elías David Álvarez Martínez en la Universidad Católica "Nuestra Señora de la Asunción" (Paraguay), 2025.
+
+### Licencia
+MIT, ver `LICENSE`.
