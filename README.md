@@ -73,6 +73,12 @@ Plot labels are in Spanish.
 ### Team & credits
 Developed by Elías David Álvarez Martínez at Universidad Católica "Nuestra Señora de la Asunción" (Paraguay), 2025.
 
+### Demo videos
+<p align="center">
+<a href="https://www.youtube.com/watch?v=J2AJL3caxe8"><img src="https://img.youtube.com/vi/J2AJL3caxe8/mqdefault.jpg" width="240" alt="QPSK and BPSK in GNU Radio"></a> <a href="https://www.youtube.com/watch?v=fvhuyuJImtI"><img src="https://img.youtube.com/vi/fvhuyuJImtI/mqdefault.jpg" width="240" alt="FSK in GNU Radio"></a><br>
+<a href="https://www.youtube.com/watch?v=2MEZGW3d-iA"><img src="https://img.youtube.com/vi/2MEZGW3d-iA/mqdefault.jpg" width="240" alt="Digital modem, part 1"></a> <a href="https://www.youtube.com/watch?v=HB_WA36_n34"><img src="https://img.youtube.com/vi/HB_WA36_n34/mqdefault.jpg" width="240" alt="Digital modem, part 2"></a><br>
+<sub>▶ QPSK/BPSK · FSK · SDR digital modem (parts 1 and 2), on YouTube (narration in Spanish)</sub></p>
+
 ### License
 MIT, see `LICENSE`. Figures are shared for reference.
 
