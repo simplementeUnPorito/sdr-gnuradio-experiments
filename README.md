@@ -6,7 +6,7 @@
 ## English
 
 ### Overview
-A collection of seven self-contained experiments in software-defined radio and digital communications. Four are GNU Radio Companion flowgraphs (audio processing, an AM DSB-FC transmitter/receiver pair, a narrow-band FM transmitter/receiver pair, and a wide-band FM broadcast receiver on an RTL-SDR dongle). Three are Python notebooks that synthesise and analyse FM, memoryless (PAM/PSK/QAM) and memory (CPFSK/CPM/MSK) modulation and plot their time-domain waveforms and spectra.
+This repository contains seven self-contained experiments in software-defined radio and digital communications. Four are GNU Radio Companion flowgraphs: audio processing, an AM DSB-FC transmitter/receiver pair, a narrow-band FM transmitter/receiver pair, and a wide-band FM broadcast receiver on an RTL-SDR dongle. Three Python notebooks generate and analyze FM, memoryless (PAM/PSK/QAM) and memory (CPFSK/CPM/MSK) modulation, then plot their time-domain waveforms and spectra.
 
 ### Highlights
 - AM DSB-FC and narrow-band FM transmitter and receiver flowgraphs, each split into separate `tx` and `rx` graphs.
@@ -86,7 +86,7 @@ MIT, see `LICENSE`. Figures are shared for reference.
 ## Español
 
 ### Descripción
-Siete experimentos independientes de radio definida por software y comunicaciones digitales. Cuatro son flujogramas de GNU Radio Companion (audio, transmisor/receptor AM DSB-FC, transmisor/receptor FM de banda angosta y receptor FM de banda ancha con un RTL-SDR). Tres son notebooks de Python que sintetizan y analizan modulación FM, modulación digital sin memoria (PAM/PSK/QAM) y con memoria (CPFSK/CPM/MSK), con sus formas de onda y espectros.
+Este repositorio contiene siete experimentos independientes de radio definida por software y comunicaciones digitales. Cuatro son diagramas de flujo de GNU Radio Companion: audio, transmisor/receptor AM DSB-FC, transmisor/receptor FM de banda angosta y receptor FM de banda ancha con un RTL-SDR. Tres notebooks de Python generan y analizan modulación FM, modulación digital sin memoria (PAM/PSK/QAM) y con memoria (CPFSK/CPM/MSK), y muestran sus formas de onda y espectros.
 
 ### Puntos destacados
 - Transmisor y receptor AM DSB-FC y FM de banda angosta en flujogramas `tx` y `rx` separados.
