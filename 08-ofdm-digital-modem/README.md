@@ -30,7 +30,8 @@ flowchart LR
 | Component | Role |
 |---|---|
 | PC running GNU Radio | Transmitter and receiver flowgraphs, linked over `tcp://127.0.0.1:50001` (ZeroMQ) |
-| SDR front-end (model not recorded in the files) | Over-the-air capture around 915 MHz, shown in an osmocom spectrum browser (2 MS/s, LNA gain 49.5 dB) |
+| HackRF One | Over-the-air transmitter at 915 MHz and 2 MS/s |
+| Nooelec NESDR Mini 2+ (RTL2832U/R820T2) | Over-the-air receiver at 915 MHz and 2 MS/s; the spectrum capture used 49.5 dB LNA gain |
 
 ### Repository layout
 ```
@@ -45,6 +46,8 @@ figures/        block diagram, flowgraph screenshots, spectra and constellations
 2. Open `ofdm-rx.grc` in GNU Radio Companion and run it, then open `ofdm-tx.grc` and run it, both from this folder (the transmitter reads `input.txt` from the working directory).
 3. The recovered text is written to `received.bin` in the receiver's working directory.
 
+Reported environment: Ubuntu 24.04.2 LTS; GNU Radio 3.10.9.2; Python 3.12.3; SciPy 1.11.4; SoapySDR 0.8.1; gr-osmosdr 0.2.5; rtl-sdr 2.0.1.
+
 ### Results
 | Figure | Caption |
 |---|---|
@@ -54,6 +57,10 @@ figures/        block diagram, flowgraph screenshots, spectra and constellations
 | <img src="figures/zmq-receiver-flowgraph.png" width="320"> | Receiver flowgraph |
 
 The block diagram at the top is labeled in Spanish.
+
+The simulated/ZeroMQ chain reconstructed the transmitted data. In the first over-the-air test, with the HackRF One alone, the signal arrived too weak: it was barely distinguishable from noise and the receiver reported `Detected an invalid packet` and `Parser returned #f`. In later lab tests, using a transmitter with higher amplification, the over-the-air link worked and the receiver reconstructed the data. With the HackRF One alone the received signal remains very weak.
+
+Next steps: add frequency-, time- and phase-offset compensation to make the link robust beyond lab distances.
 
 ### Demo videos
 <p align="center">
@@ -75,10 +82,25 @@ Un archivo de texto se divide en paquetes, se protege con CRC32, se encabeza con
 - Dos palabras de sincronización alimentan el sincronizador Schmidl-Cox y el estimador de canal.
 - Generación y análisis de cabecera, y CRC32 sobre la carga útil.
 
+### Hardware
+
+| Componente | Función |
+|---|---|
+| PC con GNU Radio | Flujogramas transmisor y receptor, enlazados mediante ZeroMQ en `tcp://127.0.0.1:50001` |
+| HackRF One | Transmisor por aire a 915 MHz y 2 MS/s |
+| Nooelec NESDR Mini 2+ (RTL2832U/R820T2) | Receptor por aire a 915 MHz y 2 MS/s; la captura de espectro usó una ganancia LNA de 49,5 dB |
+
 ### Uso
 1. Instalar GNU Radio 3.10 o superior (con gr-zeromq).
 2. Abrir y ejecutar `ofdm-rx.grc` y luego `ofdm-tx.grc` desde esta carpeta (el transmisor lee `input.txt`).
 3. El texto recuperado se escribe en `received.bin`.
+
+Entorno documentado: Ubuntu 24.04.2 LTS; GNU Radio 3.10.9.2; Python 3.12.3; SciPy 1.11.4; SoapySDR 0.8.1; gr-osmosdr 0.2.5; rtl-sdr 2.0.1.
+
+### Resultados
+La cadena simulada/ZeroMQ reconstruyó los datos transmitidos. En la primera prueba por aire, solo con el HackRF One, la señal llegó demasiado débil: apenas se distinguía del ruido y el receptor mostró `Detected an invalid packet` y `Parser returned #f`. En pruebas posteriores en el laboratorio, con un transmisor de mayor amplificación, el enlace por aire funcionó y el receptor reconstruyó los datos. Solo con el HackRF One la señal recibida sigue siendo muy débil.
+
+Próximos pasos: incorporar compensación de desfases de frecuencia, tiempo y fase para que el enlace sea robusto más allá de distancias de laboratorio.
 
 ### Créditos
 Desarrollado por Elías Álvarez y Tania Romero en la Universidad Católica "Nuestra Señora de la Asunción" (Paraguay), 2025. Flujogramas adaptados de un ejemplo OFDM de Eshan Ramesh.
