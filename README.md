@@ -6,7 +6,7 @@
 ## English
 
 ### Overview
-This repository contains seven self-contained experiments in software-defined radio and digital communications. Four are GNU Radio Companion flowgraphs: audio processing, an AM DSB-FC transmitter/receiver pair, a narrow-band FM transmitter/receiver pair, and a wide-band FM broadcast receiver on an RTL-SDR dongle. Three Python notebooks generate and analyze FM, memoryless (PAM/PSK/QAM) and memory (CPFSK/CPM/MSK) modulation, then plot their time-domain waveforms and spectra.
+This repository contains eight self-contained experiments in software-defined radio and digital communications. Five are GNU Radio Companion flowgraphs: audio processing, an AM DSB-FC transmitter/receiver pair, a narrow-band FM transmitter/receiver pair, a wide-band FM broadcast receiver on an RTL-SDR dongle, and an OFDM digital modem. Three Python notebooks generate and analyze FM, memoryless (PAM/PSK/QAM) and memory (CPFSK/CPM/MSK) modulation, then plot their time-domain waveforms and spectra.
 
 ### Highlights
 - AM DSB-FC and narrow-band FM transmitter and receiver flowgraphs, each split into separate `tx` and `rx` graphs.
@@ -25,6 +25,7 @@ This repository contains seven self-contained experiments in software-defined ra
 | `05-fm-modulation-demodulation/` | notebook | FM generation, spectrum, bandwidth, demodulation, power |
 | `06-memoryless-digital-modulation/` | notebook | PAM, PSK, QAM modulators and spectra |
 | `07-memory-digital-modulation/` | notebook | CPFSK, CPM, MSK modulators and spectra |
+| `08-ofdm-digital-modem/` | `ofdm-tx.grc`, `ofdm-rx.grc` | OFDM modem (64 subcarriers, cyclic prefix, BPSK, CRC32, synchronization) with a ZeroMQ link; see [folder](08-ofdm-digital-modem/) |
 
 ### System architecture
 ```mermaid
@@ -53,6 +54,7 @@ The exact dongle model is not recorded in the files.
 05-fm-modulation-demodulation/    notebook
 06-memoryless-digital-modulation/ notebook
 07-memory-digital-modulation/     notebook
+08-ofdm-digital-modem/            OFDM tx / rx flowgraphs
 docs/img/                         figures exported from notebook outputs
 ```
 
@@ -86,7 +88,7 @@ MIT, see `LICENSE`. Figures are shared for reference.
 ## Español
 
 ### Descripción
-Este repositorio contiene siete experimentos independientes de radio definida por software y comunicaciones digitales. Cuatro son diagramas de flujo de GNU Radio Companion: audio, transmisor/receptor AM DSB-FC, transmisor/receptor FM de banda angosta y receptor FM de banda ancha con un RTL-SDR. Tres notebooks de Python generan y analizan modulación FM, modulación digital sin memoria (PAM/PSK/QAM) y con memoria (CPFSK/CPM/MSK), y muestran sus formas de onda y espectros.
+Este repositorio contiene ocho experimentos independientes de radio definida por software y comunicaciones digitales. Cinco son diagramas de flujo de GNU Radio Companion: audio, transmisor/receptor AM DSB-FC, transmisor/receptor FM de banda angosta receptor FM de banda ancha con un RTL-SDR y un módem digital OFDM. Tres notebooks de Python generan y analizan modulación FM, modulación digital sin memoria (PAM/PSK/QAM) y con memoria (CPFSK/CPM/MSK), y muestran sus formas de onda y espectros.
 
 ### Puntos destacados
 - Transmisor y receptor AM DSB-FC y FM de banda angosta en flujogramas `tx` y `rx` separados.
@@ -94,6 +96,7 @@ Este repositorio contiene siete experimentos independientes de radio definida po
 - Notebook FM: modulación, espectro, ancho de banda, demodulación y potencia analítica vs. numérica.
 - Modulación sin memoria: PAM, PSK y QAM, con espectros por FFT y por Welch; se documenta la discontinuidad de fase.
 - Modulación con memoria: CPFSK, CPM y MSK, con PSD de Welch de la señal MSK.
+- Módem OFDM (`08-ofdm-digital-modem/`): 64 subportadoras, prefijo cíclico, BPSK, CRC32 y sincronización, con flujogramas `tx` y `rx` enlazados por ZeroMQ.
 
 ### Uso
 - Flujogramas: instalar GNU Radio 3.10 o superior, abrir el `.grc` en GNU Radio Companion y ejecutar. El experimento 04 requiere gr-soapy con el módulo RTL-SDR y el dongle conectado. El WAV de `audio-playback.grc` no se incluye.
