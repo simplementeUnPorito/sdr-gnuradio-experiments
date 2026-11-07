@@ -80,7 +80,6 @@ Developed by Elías David Álvarez Martínez at Universidad Católica "Nuestra S
 <a href="https://www.youtube.com/watch?v=2MEZGW3d-iA"><img src="https://img.youtube.com/vi/2MEZGW3d-iA/mqdefault.jpg" width="240" alt="Digital modem, part 1"></a> <a href="https://www.youtube.com/watch?v=HB_WA36_n34"><img src="https://img.youtube.com/vi/HB_WA36_n34/mqdefault.jpg" width="240" alt="Digital modem, part 2"></a><br>
 <sub>▶ QPSK/BPSK · FSK · SDR digital modem (parts 1 and 2), on YouTube (narration in Spanish)</sub></p>
 
-<p align="center"><img src="docs/img/photos/06-gnuradio-flowgraph.jpg" width="520" alt="Signal-processing flowgraph on a laptop"><br><sub>Signal-processing flowgraph on a laptop</sub></p>
 
 ### License
 MIT, see `LICENSE`. Figures are shared for reference.
