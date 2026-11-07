@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/img/banner.svg" width="100%" alt="Software-Defined Radio Experiments"></p>
 
-<p align="center"><img src="https://img.shields.io/badge/GNU%20Radio-Companion-1f6feb"> <img src="https://img.shields.io/badge/RTL--SDR-receiver-orange"> <img src="https://img.shields.io/badge/Python-NumPy%20%7C%20SciPy-3776ab"> <img src="https://img.shields.io/badge/License-MIT-green"></p>
+<p align="center"><img src="https://img.shields.io/badge/Year-2025-555"> <img src="https://img.shields.io/badge/GNU%20Radio-Companion-1f6feb"> <img src="https://img.shields.io/badge/RTL--SDR-receiver-orange"> <img src="https://img.shields.io/badge/Python-NumPy%20%7C%20SciPy-3776ab"> <img src="https://img.shields.io/badge/License-MIT-green"></p>
 <p align="center"><a href="#english">English</a> · <a href="#español">Español</a></p>
 
 ## English
