@@ -87,22 +87,79 @@ MIT, see `LICENSE`. Figures are shared for reference.
 ## Español
 
 ### Descripción
-Este repositorio contiene ocho experimentos independientes de radio definida por software y comunicaciones digitales. Cinco son diagramas de flujo de GNU Radio Companion: audio, transmisor/receptor AM DSB-FC, transmisor/receptor FM de banda angosta receptor FM de banda ancha con un RTL-SDR y un módem digital OFDM. Tres notebooks de Python generan y analizan modulación FM, modulación digital sin memoria (PAM/PSK/QAM) y con memoria (CPFSK/CPM/MSK), y muestran sus formas de onda y espectros.
+Este repositorio contiene ocho experimentos independientes de radio definida por software y comunicaciones digitales. Cinco son diagramas de flujo de GNU Radio Companion: procesamiento de audio, un par transmisor/receptor AM DSB-FC, un par transmisor/receptor FM de banda angosta, un receptor de radiodifusión FM de banda ancha con un dongle RTL-SDR y un módem digital OFDM. Tres notebooks de Python generan y analizan modulación FM, modulación digital sin memoria (PAM/PSK/QAM) y con memoria (CPFSK/CPM/MSK), y luego representan sus formas de onda y espectros en el dominio del tiempo.
 
 ### Puntos destacados
 - Transmisor y receptor AM DSB-FC y FM de banda angosta en flujogramas `tx` y `rx` separados.
 - Receptor de FM comercial con fuente Soapy RTL-SDR y bloque `analog_wfm_rcv`, entrada de 2,048 MS/s y audio a 48 kHz.
 - Notebook FM: modulación, espectro, ancho de banda, demodulación y potencia analítica vs. numérica.
 - Modulación sin memoria: PAM, PSK y QAM, con espectros por FFT y por Welch; se documenta la discontinuidad de fase.
-- Modulación con memoria: CPFSK, CPM y MSK, con PSD de Welch de la señal MSK.
-- Módem OFDM (`08-ofdm-digital-modem/`): 64 subportadoras, prefijo cíclico, BPSK, CRC32 y sincronización, con flujogramas `tx` y `rx` enlazados por ZeroMQ.
+- Modulación con memoria: CPFSK, CPM y MSK, incluida una PSD de Welch de la señal MSK.
 
-### Uso
-- Flujogramas: instalar GNU Radio 3.10 o superior, abrir el `.grc` en GNU Radio Companion y ejecutar. El experimento 04 requiere gr-soapy con el módulo RTL-SDR y el dongle conectado. El WAV de `audio-playback.grc` no se incluye.
-- Notebooks: `pip install numpy scipy matplotlib jupyter` y luego `jupyter notebook`. Los textos están mayormente en español.
+### Experimentos
+| Carpeta | Contenido | Qué demuestra |
+|---|---|---|
+| `01-audio-playback/` | `audio-playback.grc`, `audio-mic-bandpass.grc` | Reproducción WAV con control de ganancia y vista espectral; entrada de micrófono mediante filtro pasabanda y mezcla de tonos |
+| `02-am-dsb-fc-transceiver/` | `am_dsb_fc_tx.grc`, `am_dsb_fc_rx.grc` | Transmisor y receptor AM de doble banda lateral con portadora completa |
+| `03-nb-fm-transceiver/` | `nbfm_tx.grc`, `nbfm_rx.grc` | Transmisor y receptor FM de banda angosta |
+| `04-wb-fm-receiver-rtl-sdr/` | `wbfm_rx_rtlsdr.grc` | Receptor WBFM de radiodifusión mediante RTL-SDR (fuente Soapy) |
+| `05-fm-modulation-demodulation/` | notebook | Generación FM, espectro, ancho de banda, demodulación, potencia |
+| `06-memoryless-digital-modulation/` | notebook | Moduladores PAM, PSK y QAM y sus espectros |
+| `07-memory-digital-modulation/` | notebook | Moduladores CPFSK, CPM y MSK y sus espectros |
+| `08-ofdm-digital-modem/` | `ofdm-tx.grc`, `ofdm-rx.grc` | Módem OFDM (64 subportadoras, prefijo cíclico, BPSK, CRC32, sincronización) con enlace ZeroMQ; consultar la [carpeta](08-ofdm-digital-modem/) |
+
+### Arquitectura del sistema
+```mermaid
+flowchart LR
+  A[Audio / WAV / micrófono] --> B[Modulador: AM DSB-FC o NBFM]
+  B --> C[Modelo de canal o SDR]
+  C --> D[Demodulador]
+  D --> E[Salida de audio + visualización espectral / temporal]
+  R[Dongle RTL-SDR] --> W[Receptor WBFM] --> E
+```
+
+### Hardware
+| Componente | Función |
+|---|---|
+| Dongle RTL-SDR (fuente Soapy RTL-SDR en el diagrama de flujo) | Receptor para el experimento 04 |
+| Entrada/salida de audio de la PC | Fuente y salida de sonido para los experimentos 01-04 |
+
+El modelo exacto del dongle no quedó registrado en los archivos.
+
+### Estructura del repositorio
+```
+01-audio-playback/                diagramas de reproducción de audio y filtrado de micrófono
+02-am-dsb-fc-transceiver/         diagramas AM tx / rx
+03-nb-fm-transceiver/             diagramas NBFM tx / rx
+04-wb-fm-receiver-rtl-sdr/        diagrama del receptor de radiodifusión FM
+05-fm-modulation-demodulation/    notebook
+06-memoryless-digital-modulation/ notebook
+07-memory-digital-modulation/     notebook
+08-ofdm-digital-modem/            diagramas OFDM tx / rx
+docs/img/                         figuras exportadas desde las salidas de los notebooks
+```
+
+### Primeros pasos
+- Diagramas de flujo: instalar GNU Radio 3.10 o posterior, abrir un archivo `.grc` en GNU Radio Companion y presionar Run. El experimento 04 también requiere gr-soapy con el módulo RTL-SDR de SoapySDR y un dongle conectado. El archivo WAV al que hace referencia `audio-playback.grc` no se incluye; configure el bloque WAV File Source para utilizar cualquier WAV propio.
+- Notebooks: ejecutar `pip install numpy scipy matplotlib jupyter` y luego `jupyter notebook`. El texto de los notebooks está mayormente en español.
+
+### Resultados
+| Figura | Descripción |
+|---|---|
+| <img src="docs/img/05-fig15.png" width="360"> | Espectro de la señal modulada en frecuencia (notebook FM) |
+| <img src="docs/img/06-fig10.png" width="360"> | Forma de onda PSK que muestra la discontinuidad de fase entre símbolos |
+| <img src="docs/img/07-fig7.png" width="360"> | PSD de Welch de una señal MSK, f<sub>c</sub> = 25 Hz |
+
+Las etiquetas de los gráficos están en español.
 
 ### Créditos
 Desarrollado por Elías David Álvarez Martínez en la Universidad Católica "Nuestra Señora de la Asunción" (Paraguay), 2025.
 
+### Videos de demostración
+<p align="center">
+<a href="https://www.youtube.com/watch?v=J2AJL3caxe8"><img src="https://img.youtube.com/vi/J2AJL3caxe8/mqdefault.jpg" width="240" alt="QPSK y BPSK en GNU Radio"></a> <a href="https://www.youtube.com/watch?v=fvhuyuJImtI"><img src="https://img.youtube.com/vi/fvhuyuJImtI/mqdefault.jpg" width="240" alt="FSK en GNU Radio"></a><br>
+<a href="https://www.youtube.com/watch?v=2MEZGW3d-iA"><img src="https://img.youtube.com/vi/2MEZGW3d-iA/mqdefault.jpg" width="240" alt="Módem digital, parte 1"></a> <a href="https://www.youtube.com/watch?v=HB_WA36_n34"><img src="https://img.youtube.com/vi/HB_WA36_n34/mqdefault.jpg" width="240" alt="Módem digital, parte 2"></a><br>
+<sub>▶ QPSK/BPSK · FSK · módem digital SDR (partes 1 y 2), en YouTube (narración en español)</sub></p>
+
 ### Licencia
-MIT, ver `LICENSE`.
+MIT, consultar `LICENSE`. Las figuras se comparten como referencia.
