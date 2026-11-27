@@ -60,6 +60,7 @@ docs/img/                         figures exported from notebook outputs
 
 ### Getting started
 - Flowgraphs: install GNU Radio 3.10 or later, open a `.grc` file in GNU Radio Companion and press Run. Experiment 04 additionally needs gr-soapy with the SoapySDR RTL-SDR module and a connected dongle. The WAV file referenced by `audio-playback.grc` is not included; point the WAV File Source block to any WAV of your own.
+- [GNU Radio on Ubuntu](https://www.youtube.com/watch?v=mpsbHPHyLGI) (setup video in Spanish).
 - Notebooks: `pip install numpy scipy matplotlib jupyter`, then `jupyter notebook`. Notebook text is mostly in Spanish.
 
 ### Results
@@ -141,6 +142,7 @@ docs/img/                         figuras exportadas desde las salidas de los no
 
 ### Primeros pasos
 - Diagramas de flujo: instalar GNU Radio 3.10 o posterior, abrir un archivo `.grc` en GNU Radio Companion y presionar Run. El experimento 04 también requiere gr-soapy con el módulo RTL-SDR de SoapySDR y un dongle conectado. El archivo WAV al que hace referencia `audio-playback.grc` no se incluye; configure el bloque WAV File Source para utilizar cualquier WAV propio.
+- [GNU Radio en Ubuntu](https://www.youtube.com/watch?v=mpsbHPHyLGI) (video de instalación).
 - Notebooks: ejecutar `pip install numpy scipy matplotlib jupyter` y luego `jupyter notebook`. El texto de los notebooks está mayormente en español.
 
 ### Resultados
